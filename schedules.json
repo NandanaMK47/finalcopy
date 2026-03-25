@@ -1,0 +1,374 @@
+{
+  "1770910899187": {
+    "daily": {
+      "date": "2026-02-11",
+      "sessions": [
+        {
+          "id": "0-0",
+          "subjectId": "1770914668472",
+          "subjectName": "data structure",
+          "startTime": "09:00",
+          "endTime": "11:00",
+          "duration": 2,
+          "topics": [
+            "algorthm",
+            "theory"
+          ],
+          "priority": 3
+        },
+        {
+          "id": "0-1",
+          "subjectId": "1770914668472",
+          "subjectName": "data structure",
+          "startTime": "11:30",
+          "endTime": "13:30",
+          "duration": 2,
+          "topics": [
+            "algorthm",
+            "theory"
+          ],
+          "priority": 3
+        }
+      ],
+      "totalHours": 4
+    },
+    "weekly": [
+      {
+        "date": "2026-02-11",
+        "sessions": [
+          {
+            "id": "0-0",
+            "subjectId": "1770914668472",
+            "subjectName": "data structure",
+            "startTime": "09:00",
+            "endTime": "11:00",
+            "duration": 2,
+            "topics": [
+              "algorthm",
+              "theory"
+            ],
+            "priority": 3
+          },
+          {
+            "id": "0-1",
+            "subjectId": "1770914668472",
+            "subjectName": "data structure",
+            "startTime": "11:30",
+            "endTime": "13:30",
+            "duration": 2,
+            "topics": [
+              "algorthm",
+              "theory"
+            ],
+            "priority": 3
+          }
+        ],
+        "totalHours": 4
+      },
+      {
+        "date": "2026-02-12",
+        "sessions": [
+          {
+            "id": "1-0",
+            "subjectId": "1770914668472",
+            "subjectName": "data structure",
+            "startTime": "09:00",
+            "endTime": "11:00",
+            "duration": 2,
+            "topics": [
+              "algorthm",
+              "theory"
+            ],
+            "priority": 3
+          }
+        ],
+        "totalHours": 2
+      }
+    ],
+    "generatedAt": "2026-02-12T16:44:42.588Z",
+    "settings": {
+      "availableHours": 4,
+      "maxSessionDuration": 2,
+      "breakDuration": 0.5
+    }
+  },
+  "1771062858251": {
+    "daily": {
+      "date": "2026-02-13",
+      "sessions": [
+        {
+          "id": "0-0",
+          "subjectId": "1771068174178",
+          "subjectName": "cs",
+          "startTime": "09:00",
+          "endTime": "11:00",
+          "duration": 2,
+          "topics": [],
+          "priority": 2
+        },
+        {
+          "id": "0-1",
+          "subjectId": "1771068102371",
+          "subjectName": "java",
+          "startTime": "11:30",
+          "endTime": "12:30",
+          "duration": 1,
+          "topics": [],
+          "priority": 3
+        },
+        {
+          "id": "0-2",
+          "subjectId": "1771068131763",
+          "subjectName": "data structure",
+          "startTime": "13:00",
+          "endTime": "14:00",
+          "duration": 1,
+          "topics": [],
+          "priority": 3
+        }
+      ],
+      "totalHours": 4
+    },
+    "weekly": [
+      {
+        "date": "2026-02-13",
+        "sessions": [
+          {
+            "id": "0-0",
+            "subjectId": "1771068174178",
+            "subjectName": "cs",
+            "startTime": "09:00",
+            "endTime": "11:00",
+            "duration": 2,
+            "topics": [],
+            "priority": 2
+          },
+          {
+            "id": "0-1",
+            "subjectId": "1771068102371",
+            "subjectName": "java",
+            "startTime": "11:30",
+            "endTime": "12:30",
+            "duration": 1,
+            "topics": [],
+            "priority": 3
+          },
+          {
+            "id": "0-2",
+            "subjectId": "1771068131763",
+            "subjectName": "data structure",
+            "startTime": "13:00",
+            "endTime": "14:00",
+            "duration": 1,
+            "topics": [],
+            "priority": 3
+          }
+        ],
+        "totalHours": 4
+      },
+      {
+        "date": "2026-02-14",
+        "sessions": [
+          {
+            "id": "1-0",
+            "subjectId": "1771068131763",
+            "subjectName": "data structure",
+            "startTime": "09:00",
+            "endTime": "10:00",
+            "duration": 1,
+            "topics": [],
+            "priority": 3
+          }
+        ],
+        "totalHours": 1
+      }
+    ],
+    "generatedAt": "2026-02-14T11:22:57.041Z",
+    "settings": {
+      "availableHours": 4,
+      "maxSessionDuration": 2,
+      "breakDuration": 0.5
+    }
+  },
+  "1771068854533": {
+    "daily": {
+      "date": "2026-02-13",
+      "sessions": [
+        {
+          "id": "0-0",
+          "subjectId": "1771069065421",
+          "subjectName": "data structure",
+          "startTime": "09:00",
+          "endTime": "11:00",
+          "duration": 2,
+          "topics": [],
+          "priority": 1
+        },
+        {
+          "id": "0-1",
+          "subjectId": "1771069065421",
+          "subjectName": "data structure",
+          "startTime": "11:30",
+          "endTime": "13:30",
+          "duration": 2,
+          "topics": [],
+          "priority": 1
+        }
+      ],
+      "totalHours": 4
+    },
+    "weekly": [
+      {
+        "date": "2026-02-13",
+        "sessions": [
+          {
+            "id": "0-0",
+            "subjectId": "1771069065421",
+            "subjectName": "data structure",
+            "startTime": "09:00",
+            "endTime": "11:00",
+            "duration": 2,
+            "topics": [],
+            "priority": 1
+          },
+          {
+            "id": "0-1",
+            "subjectId": "1771069065421",
+            "subjectName": "data structure",
+            "startTime": "11:30",
+            "endTime": "13:30",
+            "duration": 2,
+            "topics": [],
+            "priority": 1
+          }
+        ],
+        "totalHours": 4
+      }
+    ],
+    "generatedAt": "2026-02-14T11:38:30.878Z",
+    "settings": {
+      "availableHours": 4,
+      "maxSessionDuration": 2,
+      "breakDuration": 0.5
+    }
+  },
+  "1771070355218": {
+    "daily": {
+      "date": "2026-03-25",
+      "sessions": [
+        {
+          "id": "0-0",
+          "subjectId": "1774379572154",
+          "subjectName": "aad",
+          "taskId": "1774408739259",
+          "taskTitle": "series",
+          "taskType": "test",
+          "dueDate": "2026-03-26",
+          "startTime": "21:00",
+          "endTime": "22:00",
+          "duration": 1,
+          "topics": [],
+          "priority": 1
+        },
+        {
+          "id": "0-1",
+          "subjectId": "1774412290195",
+          "subjectName": "system software",
+          "taskId": "1774412474289",
+          "taskTitle": "assignment",
+          "taskType": "assignment",
+          "dueDate": "2026-03-30",
+          "startTime": "22:30",
+          "endTime": "23:30",
+          "duration": 1,
+          "topics": [],
+          "priority": 3
+        }
+      ],
+      "totalHours": 2
+    },
+    "weekly": [
+      {
+        "date": "2026-03-25",
+        "sessions": [
+          {
+            "id": "0-0",
+            "subjectId": "1774379572154",
+            "subjectName": "aad",
+            "taskId": "1774408739259",
+            "taskTitle": "series",
+            "taskType": "test",
+            "dueDate": "2026-03-26",
+            "startTime": "21:00",
+            "endTime": "22:00",
+            "duration": 1,
+            "topics": [],
+            "priority": 1
+          },
+          {
+            "id": "0-1",
+            "subjectId": "1774412290195",
+            "subjectName": "system software",
+            "taskId": "1774412474289",
+            "taskTitle": "assignment",
+            "taskType": "assignment",
+            "dueDate": "2026-03-30",
+            "startTime": "22:30",
+            "endTime": "23:30",
+            "duration": 1,
+            "topics": [],
+            "priority": 3
+          }
+        ],
+        "totalHours": 2
+      },
+      {
+        "date": "2026-03-26",
+        "sessions": [
+          {
+            "id": "1-0",
+            "subjectId": "1774412290195",
+            "subjectName": "system software",
+            "taskId": "1774412474289",
+            "taskTitle": "assignment",
+            "taskType": "assignment",
+            "dueDate": "2026-03-30",
+            "startTime": "21:00",
+            "endTime": "23:00",
+            "duration": 2,
+            "topics": [],
+            "priority": 3
+          }
+        ],
+        "totalHours": 2
+      },
+      {
+        "date": "2026-03-27",
+        "sessions": [
+          {
+            "id": "2-0",
+            "subjectId": "1774412290195",
+            "subjectName": "system software",
+            "taskId": "1774412474289",
+            "taskTitle": "assignment",
+            "taskType": "assignment",
+            "dueDate": "2026-03-30",
+            "startTime": "21:00",
+            "endTime": "21:30",
+            "duration": 0.5,
+            "topics": [],
+            "priority": 3
+          }
+        ],
+        "totalHours": 0.5
+      }
+    ],
+    "generatedAt": "2026-03-25T04:24:25.570Z",
+    "settings": {
+      "availableHours": 2,
+      "maxSessionDuration": 2,
+      "breakDuration": 0.5,
+      "startTimeHours": 21
+    }
+  }
+}

@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Study Scheduler</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Lightweight chart library for visual progress (no AI/ML) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">📚 Smart Study Scheduler</h1>
+            <div class="nav-links">
+                <button type="button" id="themeToggle" class="btn-secondary theme-toggle" title="Switch theme" aria-label="Switch between dark and light theme">
+                    Theme
+                </button>
+                <span id="userInfo" class="user-info"></span>
+                <button id="logoutBtn" class="btn-secondary" style="display: none;">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Auth Section -->
+    <div id="authSection" class="container">
+        <div class="auth-container">
+            <div class="auth-tabs">
+                <button class="tab-btn active" data-tab="login">Login</button>
+                <button class="tab-btn" data-tab="register">Register</button>
+            </div>
+            
+            <div id="loginForm" class="auth-form active">
+                <h2>Login</h2>
+                <form id="loginFormElement">
+                    <div class="form-group">
+                        <label for="loginUsername">Username</label>
+                        <input type="text" id="loginUsername" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="loginPassword" required>
+                            <button type="button" class="password-toggle" aria-label="Show password" title="Show password">
+                                <svg class="icon-eye" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                                <svg class="icon-eye-off" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary">Login</button>
+                </form>
+                <button type="button" class="link-button" id="forgotPasswordLink">Forgot password?</button>
+            </div>
+
+            <div id="registerForm" class="auth-form">
+                <h2>Register</h2>
+                <form id="registerFormElement">
+                    <div class="form-group">
+                        <label for="registerUsername">Username</label>
+                        <input type="text" id="registerUsername" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail">Email</label>
+                        <input type="email" id="registerEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="registerPassword" required>
+                            <button type="button" class="password-toggle" aria-label="Show password" title="Show password">
+                                <svg class="icon-eye" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                                <svg class="icon-eye-off" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary">Register</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="appSection" class="container" style="display: none;">
+        <!-- Dashboard Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="dashboard">Dashboard</button>
+            <button class="tab-btn" data-tab="subjects">Subjects</button>
+            <button class="tab-btn" data-tab="schedule">Schedule</button>
+            <button class="tab-btn" data-tab="progress">Progress</button>
+            <button class="tab-btn" data-tab="tasks">Upcoming Tasks</button>
+        </div>
+
+        <!-- Dashboard Tab -->
+        <div id="dashboardTab" class="tab-content active">
+            <div class="dashboard-grid">
+                <div class="dashboard-card dashboard-welcome">
+                    <h2 id="dashboardWelcomeTitle">Welcome back</h2>
+                    <p id="dashboardWelcomeSubtitle" class="dashboard-subtitle">
+                        Let’s make steady progress on your subjects today.
+                    </p>
+                    <p id="dashboardReminderBanner" class="dashboard-reminder"></p>
+                    <div class="dashboard-quick-actions">
+                        <button class="btn-primary" id="dashboardQuickAddTaskBtn">+ Quick add task</button>
+                        <button class="btn-secondary" type="button" onclick="switchTab('schedule')">View schedule</button>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="dashboard-card-header">
+                        <h3>Today&apos;s Tasks</h3>
+                    </div>
+                    <div id="dashboardTodayTasks" class="dashboard-list"></div>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="dashboard-card-header">
+                        <h3>Upcoming Deadlines</h3>
+                    </div>
+                    <div id="dashboardUpcoming" class="dashboard-list"></div>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="dashboard-card-header">
+                        <h3>Study Progress Overview</h3>
+                    </div>
+                    <div id="dashboardProgressSummary" class="dashboard-progress-summary"></div>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="dashboard-card-header">
+                        <h3>Smart suggestion</h3>
+                    </div>
+                    <div id="dashboardSuggestion" class="dashboard-suggestion">
+                        <p>We&apos;ll suggest what to focus on next based on priority, deadlines, and remaining hours.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Subjects Tab -->
+        <div id="subjectsTab" class="tab-content">
+            <div class="section-header">
+                <h2>My Subjects</h2>
+                <button id="addSubjectBtn" class="btn-primary">+ Add Subject</button>
+            </div>
+            
+            <div id="subjectsList" class="subjects-grid"></div>
+        </div>
+
+        <!-- Schedule Tab -->
+        <div id="scheduleTab" class="tab-content">
+            <div class="section-header">
+                <h2>Study Schedule</h2>
+                <div class="section-header-actions">
+                    <button id="generateScheduleBtn" class="btn-primary">Generate Schedule</button>
+                    <button id="rebalanceScheduleBtn" class="btn-secondary" type="button">Rebalance (missed tasks)</button>
+                </div>
+            </div>
+            
+            <div class="schedule-settings">
+                <h3>Schedule Settings</h3>
+                <div class="settings-grid">
+                    <div class="form-group">
+                        <label for="availableHours">Available Hours per Day</label>
+                        <input type="number" id="availableHours" value="4" min="0.25" step="any" placeholder="e.g. 4, 5.5, 6">
+                    </div>
+                    <div class="form-group">
+                        <label for="scheduleStartTime">Start Time (AM/PM — when your available hours begin)</label>
+                        <input type="time" id="scheduleStartTime" value="09:00" title="e.g. 9:00 AM">
+                    </div>
+                    <div class="form-group">
+                        <label for="maxSessionDuration">Max Session Duration (hours)</label>
+                        <input type="number" id="maxSessionDuration" value="2" min="0.25" step="any" placeholder="e.g. 1.5, 2, 3">
+                    </div>
+                    <div class="form-group">
+                        <label for="breakDuration">Break Duration (hours)</label>
+                        <input type="number" id="breakDuration" value="0.5" min="0" step="any" placeholder="e.g. 0.25, 0.5, 1 (30 min = 0.5)">
+                    </div>
+                    <div class="form-group">
+                        <label for="startDate">Start Date</label>
+                        <input type="date" id="startDate">
+                    </div>
+                </div>
+            </div>
+
+            <div id="scheduleView" class="schedule-view">
+                <div class="view-toggle">
+                    <button class="view-btn active" data-view="daily">Daily View</button>
+                    <button class="view-btn" data-view="weekly">Weekly View</button>
+                </div>
+                <div id="scheduleContent"></div>
+            </div>
+        </div>
+
+        <!-- Progress Tab -->
+        <div id="progressTab" class="tab-content">
+            <div class="section-header">
+                <h2>Study Progress</h2>
+            </div>
+            <div class="progress-layout">
+                <div id="progressContent" class="progress-content"></div>
+                <div class="progress-charts">
+                    <div class="progress-chart-card">
+                        <h3>Completion Overview</h3>
+                        <canvas id="completionChart" aria-label="Overall completion chart" role="img"></canvas>
+                    </div>
+                    <div class="progress-chart-card">
+                        <h3>Study Hours by Day</h3>
+                        <canvas id="dailyHoursChart" aria-label="Daily study hours chart" role="img"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Focus & Break Timer -->
+            <div class="focus-timer">
+                <div class="focus-timer-header">
+                    <div>
+                        <h3>Focus & Break Timer</h3>
+                        <p>Use a simple study–break rhythm to stay fresh.</p>
+                    </div>
+                </div>
+                <div class="focus-timer-body">
+                    <div class="timer-display" id="timerDisplay">25:00</div>
+                    <div class="timer-mode" id="timerModeLabel">Study time</div>
+                    <div class="timer-controls">
+                        <button class="btn-primary" id="startTimerBtn">Start</button>
+                        <button class="btn-secondary" id="pauseTimerBtn">Pause</button>
+                        <button class="btn-secondary" id="resetTimerBtn">Reset</button>
+                    </div>
+                    <div class="timer-settings">
+                        <div class="form-group">
+                            <label for="studyMinutes">Study minutes</label>
+                            <input type="number" id="studyMinutes" value="25" min="5" max="180">
+                        </div>
+                        <div class="form-group">
+                            <label for="breakMinutes">Break minutes</label>
+                            <input type="number" id="breakMinutes" value="5" min="1" max="60">
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+
+        <!-- Upcoming Tasks Tab -->
+        <div id="tasksTab" class="tab-content">
+            <div class="section-header">
+                <h2>Upcoming Tests, Homework & Assignments</h2>
+                <button id="addTaskBtn" class="btn-primary">+ Add Task</button>
+            </div>
+            <div id="tasksFilters" class="tasks-filters">
+                <div class="form-group">
+                    <label for="taskTypeFilter">Type</label>
+                    <select id="taskTypeFilter">
+                        <option value="all">All</option>
+                        <option value="test">Test / Exam</option>
+                        <option value="assignment">Assignment</option>
+                        <option value="homework">Homework</option>
+                        <option value="project">Project</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="taskStatusFilter">Status</label>
+                    <select id="taskStatusFilter">
+                        <option value="all">All</option>
+                        <option value="pending">Pending</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                </div>
+            </div>
+            <div id="tasksList" class="tasks-list"></div>
+        </div>
+    </div>
+
+    <!-- Forgot Password Modal -->
+    <div id="forgotPasswordModal" class="modal">
+        <div class="modal-content">
+            <span class="close forgot-close">&times;</span>
+            <h2>Reset Password</h2>
+            <form id="forgotPasswordForm">
+                <div class="form-group">
+                    <label for="forgotUsername">Username</label>
+                    <input type="text" id="forgotUsername" required>
+                </div>
+                <div class="form-group">
+                    <label for="forgotNewPassword">New Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="forgotNewPassword" required>
+                        <button type="button" class="password-toggle" aria-label="Show password" title="Show password">
+                            <svg class="icon-eye" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                            <svg class="icon-eye-off" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="forgotConfirmPassword">Confirm New Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="forgotConfirmPassword" required>
+                        <button type="button" class="password-toggle" aria-label="Show password" title="Show password">
+                            <svg class="icon-eye" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                            <svg class="icon-eye-off" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" id="cancelForgotBtn">Cancel</button>
+                    <button type="submit" class="btn-primary">Update Password</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Subject Modal -->
+    <div id="subjectModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalTitle">Add Subject</h2>
+            <form id="subjectForm">
+                <input type="hidden" id="subjectId">
+                <div class="form-group">
+                    <label for="subjectName">Subject Name *</label>
+                    <input type="text" id="subjectName" required>
+                </div>
+                <div class="form-group">
+                    <label for="subjectDifficulty">Difficulty *</label>
+                    <select id="subjectDifficulty" required>
+                        <option value="easy">Easy</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="hard">Hard</option>
+                    </select>
+                    <p class="form-hint" id="subjectAutoPriorityHint">Priority is adjusted by difficulty and task due dates during schedule generation.</p>
+                </div>
+                <div class="form-group">
+                    <label for="subjectHours">Estimated Hours</label>
+                    <input type="number" id="subjectHours" min="0" step="0.5" value="0">
+                </div>
+                <div class="form-group">
+                    <label for="subjectTopics">Topics (comma-separated)</label>
+                    <textarea id="subjectTopics" rows="3" placeholder="e.g., Algebra, Geometry, Calculus"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="subjectSyllabusPdf">Upload Syllabus PDF (optional)</label>
+                    <input type="file" id="subjectSyllabusPdf" accept="application/pdf">
+                    <p class="form-hint">If provided, topics will be extracted and merged automatically.</p>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" id="cancelSubjectBtn">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Subject</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Task Modal -->
+    <div id="taskModal" class="modal">
+        <div class="modal-content">
+            <span class="close task-close">&times;</span>
+            <h2 id="taskModalTitle">Add Task</h2>
+            <form id="taskForm">
+                <input type="hidden" id="taskId">
+                <div class="form-group">
+                    <label for="taskTitle">Title *</label>
+                    <input type="text" id="taskTitle" placeholder="e.g., Maths Unit Test" required>
+                </div>
+                <div class="form-group">
+                    <label for="taskType">Type *</label>
+                    <select id="taskType" required>
+                        <option value="test">Test / Exam</option>
+                        <option value="assignment">Assignment</option>
+                        <option value="homework">Homework</option>
+                        <option value="project">Project</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="taskDueDate">Due date *</label>
+                    <input type="date" id="taskDueDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="taskSubject">Subject *</label>
+                    <select id="taskSubject" required>
+                        <option value="">Select a subject</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="taskHours">Estimated study hours (auto)</label>
+                    <input type="number" id="taskHours" min="0.5" step="0.5" value="1" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="taskNotes">Details / Chapters to be covered / Instructions</label>
+                    <textarea id="taskNotes" rows="3" placeholder="Add chapters, units, question pattern, and any instructions. Study hours are estimated from this and subject topics."></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" id="cancelTaskBtn">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

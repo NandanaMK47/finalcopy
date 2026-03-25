@@ -1,0 +1,23 @@
+[
+  {
+    "id": "1770910899187",
+    "username": "Ash",
+    "email": "aswanish07@gmail.com",
+    "password": "$2a$10$Ss6TFQK/mq9OvGjuCFiveuOZcSeJ857c958NGCS/kIF8iSKO1ms96",
+    "createdAt": "2026-02-12T15:41:39.187Z"
+  },
+  {
+    "id": "1771068854533",
+    "username": "shana",
+    "email": "shanawadirehma@gmail.com",
+    "password": "$2a$10$KvlSWr5dW9a.nWJfwXWY9Of/wNDXSAurAHWdl9eUep8vtvNV/g0sG",
+    "createdAt": "2026-02-14T11:34:14.534Z"
+  },
+  {
+    "id": "1771070355218",
+    "username": "nandana",
+    "email": "nandanamk950@gmail.com",
+    "password": "$2a$10$lf8tuGkiRXHy0XgSR8ZIyOxnzkilbRZTKaOzCJLShU72Sl/pMSJMu",
+    "createdAt": "2026-02-14T11:59:15.218Z"
+  }
+]
